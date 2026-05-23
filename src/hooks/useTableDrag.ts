@@ -8,16 +8,22 @@ export function useTableDrag<T = unknown>(params: {
 }) {
   const tableEl = computed(() => params.tableRef?.value?.$el as HTMLElement)
   const tableBodyRef = ref<HTMLElement | undefined>(undefined)
+  const dragStartData = ref<T[]>([])
 
   const { start } = useDraggable(tableBodyRef, params.data, {
     immediate: false,
     animation: 150,
     handle: '.drag-handle',
+    onStart: () => {
+      dragStartData.value = [...params.data.value]
+    },
     onEnd: (event) => {
       const { oldIndex, newIndex } = event
-      const start = Math.min(oldIndex!, newIndex!)
-      const end = Math.max(oldIndex!, newIndex!) - start + 1
-      const changedRows = [...params.data.value].splice(start, end)
+      if (oldIndex === undefined || newIndex === undefined)
+        return
+      const startIdx = Math.min(oldIndex, newIndex)
+      const endIdx = Math.max(oldIndex, newIndex) - startIdx + 1
+      const changedRows = dragStartData.value.splice(startIdx, endIdx)
       params.onRowDrag(changedRows)
     },
   })

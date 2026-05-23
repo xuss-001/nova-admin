@@ -87,14 +87,15 @@ export function useEcharts(ref: string, chartOptions: Ref<ECOption>) {
     const chartTheme = appStore.colorMode ? 'dark' : 'light'
     await nextTick()
     if (el.value) {
+      destroy()
       chart = echarts.init(el.value, chartTheme)
       update(chartOptions.value)
     }
   }
 
   async function update(updateOptions: ECOption) {
-    if (isRendered()) {
-      chart!.setOption({ backgroundColor: 'transparent', ...updateOptions })
+    if (isRendered() && chart) {
+      chart.setOption({ backgroundColor: 'transparent', ...updateOptions })
     }
   }
 
