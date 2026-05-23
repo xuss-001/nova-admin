@@ -31,6 +31,7 @@ export function install(app: App) {
 
   function updataClipboard(el: CopyHTMLElement, text: string) {
     el._copyText = text
+    el.removeEventListener('click', copyHandler)
     el.addEventListener('click', copyHandler)
   }
 
