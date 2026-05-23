@@ -18,7 +18,7 @@ export function useTableDrag<T = unknown>(params: {
       const start = Math.min(oldIndex!, newIndex!)
       const end = Math.max(oldIndex!, newIndex!) - start + 1
       const changedRows = [...params.data.value].splice(start, end)
-      params.onRowDrag(unref([...changedRows]))
+      params.onRowDrag(changedRows)
     },
   })
 

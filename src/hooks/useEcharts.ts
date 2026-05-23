@@ -77,7 +77,7 @@ export function useEcharts(ref: string, chartOptions: Ref<ECOption>) {
 
   const { width, height } = useElementSize(el)
 
-  const isRendered = () => Boolean(el && chart)
+  const isRendered = () => Boolean(el.value && chart)
 
   async function render() {
     // 宽或高不存在时不渲染
@@ -86,7 +86,7 @@ export function useEcharts(ref: string, chartOptions: Ref<ECOption>) {
 
     const chartTheme = appStore.colorMode ? 'dark' : 'light'
     await nextTick()
-    if (el) {
+    if (el.value) {
       chart = echarts.init(el.value, chartTheme)
       update(chartOptions.value)
     }
